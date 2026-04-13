@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #050505, #5d5f5f);
+        }
+
+        /* App Title */
+        .app-title {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+
+        .container {
+            width: 320px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #0b0b0b;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #363737;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #111112;
+            color: rgb(44, 40, 40);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #343535;
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            color: #020202;
+        }
+
+        .link a {
+            text-decoration: none;
+            color: #0c0c0c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 APP NAME -->
+<div class="app-title">
+    Teen Mental Healthcare🧠
+</div>
+
+<div class="container">
+    <h2>🔐 Login</h2>
+
+    <form action="/login_user" method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="link">
+        Don't have an account? <a href="/register">Register</a>
+    </div>
+</div>
+
+</body>
+</html>

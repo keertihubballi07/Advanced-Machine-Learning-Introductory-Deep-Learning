@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Depression Prediction</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #434447, #131116);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 350px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #020822;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #020822;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .prob {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🧠 Depression Prediction</h2>
+
+    <form action="/predict" method="post">
+        <input type="number" name="age" placeholder="Age" required>
+
+        <input type="number" step="0.1" name="social" placeholder="Social Media Hours" required>
+
+        <input type="number" step="0.1" name="sleep" placeholder="Sleep Hours" required>
+
+        <input type="number" name="stress" placeholder="Stress Level (1-10)" required>
+
+        <input type="number" name="anxiety" placeholder="Anxiety Level (1-10)" required>
+
+        <input type="number" name="addiction" placeholder="Addiction Level (1-10)" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+
+    {% if probability %}
+        <div class="prob">
+            Probability: {{ probability }}
+        </div>
+    {% endif %}
+    {% if accuracy %}
+<p style="color: gray; font-size: 14px; margin-top: 10px;">
+    Model Accuracy: {{ accuracy }}%
+</p>
+{% endif %}
+</div>
+
+</body>
+</html>

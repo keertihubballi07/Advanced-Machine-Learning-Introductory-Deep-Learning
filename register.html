@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #0d0e0d, #0b0b0b);
+        }
+
+        /* App Title */
+        .app-title {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+
+        .container {
+            width: 340px;
+            margin: 30px auto;
+            background: rgb(9, 9, 9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #faf8f8;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #070707;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #fcffff;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #040404;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0b0b0b;
+            color: rgb(11, 11, 11);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #f1eded;
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+        }
+
+        .link a {
+            text-decoration: none;
+            color: #0f0f0f;
+            font-weight: bold;
+        }
+
+        .error {
+            color: rgb(12, 12, 12);
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        function togglePassword(id) {
+            var x = document.getElementById(id);
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+
+        function validateForm() {
+            var pass = document.getElementById("password").value;
+            var confirm = document.getElementById("confirm_password").value;
+
+            if (pass !== confirm) {
+                document.getElementById("error").innerText = "Passwords do not match!";
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="app-title">
+    Teen Mental Healthcare
+</div>
+
+<div class="container">
+    <h2>📝Register</h2>
+
+    <form action="/register_user" method="post" onsubmit="return validateForm()">
+        <input type="text" name="username" placeholder="Username" required>
+
+        <div class="password-box">
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <span class="toggle" onclick="togglePassword('password')">👁</span>
+        </div>
+
+        <div class="password-box">
+            <input type="password" id="confirm_password" placeholder="Confirm Password" required>
+            <span class="toggle" onclick="togglePassword('confirm_password')">👁</span>
+        </div>
+
+        <div id="error" class="error"></div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="link">
+        Already have an account? <a href="/">Login</a>
+    </div>
+</div>
+
+</body>
+</html>
